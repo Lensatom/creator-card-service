@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 const validator = require('@app-core/validator');
 const { throwAppError } = require('@app-core/errors');
 const CreatorCard = require('@app/repository/creator-card');
