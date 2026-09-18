@@ -9,6 +9,15 @@ const spec = `root {
 
 const parsedSpec = validator.parse(spec);
 
+/**
+ * Deletes a Creator Card by its slug, checking permission reference.
+ *
+ * @param {Object} serviceData - The deletion request data
+ * @param {String} serviceData.slug - The slug of the card to delete
+ * @param {String} serviceData.creator_reference - 20-character reference validating deletion permission
+ * @param {Object} [options] - Optional configurations passed to query options
+ * @returns {Promise<Object>} The deleted Creator Card document representation
+ */
 async function deleteCard(serviceData, options = {}) {
   const validatedData = validator.validate(serviceData, parsedSpec);
 

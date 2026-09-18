@@ -26,6 +26,22 @@ const spec = `root {
 
 const parsedSpec = validator.parse(spec);
 
+/**
+ * Creates a new Creator Card, handling field validation, access codes, and slug auto-generation.
+ *
+ * @param {Object} serviceData - The raw payload data for the card
+ * @param {String} serviceData.title - The title of the card
+ * @param {String} [serviceData.description] - Optional description of the card
+ * @param {String} [serviceData.slug] - Optional unique slug
+ * @param {String} serviceData.creator_reference - 20-character reference identifying the creator
+ * @param {Array<{title: String, url: String}>} [serviceData.links] - Optional links showcase
+ * @param {Object} [serviceData.service_rates] - Optional rates configuration
+ * @param {String} serviceData.status - draft or published status
+ * @param {String} [serviceData.access_type] - public or private access control
+ * @param {String} [serviceData.access_code] - 6-character access code for private cards
+ * @param {Object} [options] - Optional configurations passed to query options
+ * @returns {Promise<Object>} The created Creator Card document object
+ */
 async function createCard(serviceData, options = {}) {
   const validatedData = validator.validate(serviceData, parsedSpec);
 

@@ -9,6 +9,15 @@ const spec = `root {
 
 const parsedSpec = validator.parse(spec);
 
+/**
+ * Retrieves a Creator Card by its slug, checking status and access control rules.
+ *
+ * @param {Object} serviceData - The request query data
+ * @param {String} serviceData.slug - The unique slug of the card
+ * @param {String} [serviceData.access_code] - Optional access code for private cards
+ * @param {Object} [options] - Optional configurations passed to query options
+ * @returns {Promise<Object>} The retrieved Creator Card document object
+ */
 async function getCard(serviceData, options = {}) {
   const validatedData = validator.validate(serviceData, parsedSpec);
 
